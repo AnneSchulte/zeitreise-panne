@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zeitreise-Panne Escape Room</title>
+<meta name="claude:search" content="Ein digitaler Escape Room für Schulklassen: Zweierteams reisen mit einer kaputten Zeitmaschine durch die Geschichte von Christentum und Islam, lösen acht Rätsel mit Zahlenschlössern und sammeln Zeitkristalle für einen Heimkehr-Code. Gestaltet als goldenes Zifferblatt auf lapisblauem Grund mit weißen Rätselkarten, Tipps und Countdown. Auch: Exit-Game, Rätselspiel, Wiederholungsquiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--lapis:#1c2a8c;--lapis2:#2a3cae;--deep:#111a5c;--night:#0b1142;--gold:#e9b949;--gold2:#ffe08a;--red:#ff5a3c;--paper:#fff;--ink:#16193a;--mute:#585d7e;--line:#dcdfee;--soft:#eef0fb}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(circle at 25% 15%,var(--lapis2) 0,transparent 55%),var(--lapis);color:#f6f4ff;font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+p{margin:0 0 12px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.bar{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:10px max(16px,4vw);background:var(--night);border-bottom:2px solid var(--gold)}
+.bar h1{font-size:24px;color:var(--gold2);flex:1 1 auto}
+.who{color:#c9cdf2;font-size:15px}
+.pill{background:var(--deep);border:1.5px solid var(--gold);border-radius:999px;padding:6px 14px;font-size:15px;white-space:nowrap}
+.pill b{font-size:18px;font-variant-numeric:tabular-nums;color:var(--gold2)}
+.over b{color:var(--red)}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,36px) max(16px,4vw)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.hero .dial{max-width:420px;margin:auto;width:100%}}
+.dial svg{width:100%;display:block}
+.spin{transform-origin:200px 200px;animation:spin 120s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.t1{font-size:clamp(38px,6vw,56px);color:var(--gold2)}
+.sub{color:#c9cdf2;margin:10px 0 18px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.form label{display:grid;gap:4px;font-size:15px;color:#dfe2ff}
+.form input,.form select{min-height:48px;font-size:17px;border-radius:12px;border:2px solid var(--gold);background:var(--night);color:#fff;padding:8px 12px}
+.form .btn{grid-column:1/-1}
+@media(max-width:460px){.form{grid-template-columns:minmax(0,1fr)}}
+.rules{background:var(--deep);border-top:2px solid var(--gold)}
+.rules ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px 28px;padding-left:22px;margin:14px 0 0}
+.btn{min-height:50px;padding:10px 20px;border-radius:12px;border:0;background:var(--gold);color:#1a1530;font-weight:700;font-size:17px}
+.btn.red{background:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:var(--gold2);border:2px solid var(--gold);min-height:44px;font-size:15px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.tickets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:460px){.tickets{grid-template-columns:minmax(0,1fr)}}
+.tk{display:flex;gap:12px;align-items:center;text-align:left;background:var(--paper);color:var(--ink);border:0;border-radius:14px;padding:12px 14px;min-height:76px;box-shadow:0 4px 0 #0b1142}
+.tk svg{width:42px;height:42px;flex:none;color:var(--lapis)}
+.tk b{display:block;font-size:17px;line-height:1.2}
+.tk small{color:var(--mute);font-size:14px}
+.tk.ok{background:var(--gold2)}
+.tk.home{grid-column:1/-1;background:var(--red);color:#fff;justify-content:center}
+.tk.home svg{color:#fff}
+.tk.home small{color:#ffe3dc}
+.tk[disabled]{opacity:.55;cursor:not-allowed}
+.stats{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin-top:18px;color:#c9cdf2;font-size:15px}
+.stats b{color:var(--gold2);font-size:18px}
+.scene{background:var(--night);border-bottom:2px solid var(--gold)}
+.scn{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:center}
+.scn .big{width:clamp(70px,12vw,132px);height:auto;color:var(--gold)}
+.kick{color:var(--gold);font-size:15px;margin:0 0 4px}
+.scn h2{font-size:clamp(30px,5vw,46px);color:#fff;margin-bottom:10px}
+.story{max-width:70ch;color:#e4e6ff}
+.work{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.work{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--paper);color:var(--ink);border-radius:16px;padding:clamp(16px,2.5vw,26px)}
+.card h3{font-size:26px;color:var(--lapis);margin-bottom:8px}
+.lock{background:var(--deep);border:2px solid var(--gold);border-radius:16px;padding:20px;position:sticky;top:12px}
+.lock h3{font-size:26px;color:var(--gold2);margin-bottom:10px}
+.lock label{display:block;font-size:15px;color:#c9cdf2;margin-bottom:6px}
+.lock input{width:100%;font:700 30px/1.2 "Atkinson Hyperlegible",system-ui,sans-serif;letter-spacing:.18em;text-align:center;padding:10px;border-radius:12px;border:2px solid var(--gold);background:var(--night);color:#fff;margin-bottom:10px}
+.lock .btn{width:100%}
+.msg{min-height:1.4em;margin:10px 0 0;color:#ffcfc4}
+.cool{color:var(--gold2);margin:0}
+.tips{display:grid;gap:8px;margin-top:14px;border-top:1px solid #34449e;padding-top:14px}
+.tip{background:#fff4d6;color:var(--ink);border-radius:12px;padding:10px 14px;font-size:16px}
+.tip b{color:#8a5a00}
+.done{text-align:center}
+.done p{color:#e4e6ff}
+.it{border-top:1px solid var(--line);padding:14px 0;display:grid;gap:8px}
+.it:first-child{border-top:0;padding-top:4px}
+.it p{margin:0}
+.n{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;border-radius:8px;background:var(--lapis);color:#fff;font-weight:700;font-size:16px;margin-right:8px;flex:none}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink);text-align:left;display:flex;align-items:center}
+.seg button.on{background:var(--lapis);border-color:var(--lapis);color:#fff}
+.seg button.on .n{background:var(--gold2);color:var(--ink)}
+.col{flex-direction:column;align-items:stretch}
+.q{font-weight:700}
+.sum{background:var(--soft);border-radius:12px;padding:12px 16px;margin-top:16px;font-size:16px;display:grid;gap:4px}
+.ord{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:640px){.ord{grid-template-columns:minmax(0,1fr)}}
+.ord h4{margin:0 0 8px;font-size:16px;color:var(--mute)}
+.ord .list{display:grid;gap:8px}
+.frag{display:flex;gap:6px;align-items:flex-start;width:100%;text-align:left;background:#fbf8ef;border:2px dashed #c9b98a;border-radius:12px;padding:10px 12px;min-height:56px;color:var(--ink);font-size:16px}
+.frag.set{background:#fff4d6;border-style:solid;border-color:var(--gold)}
+.frag.used{opacity:.3}
+.pos{font-weight:700;color:var(--lapis);min-width:24px}
+.empty{color:var(--mute);font-size:15px;border:2px dashed var(--line);border-radius:12px;padding:14px}
+.txt{font-size:18px;line-height:2.1}
+.gp{display:inline-flex;align-items:center;min-width:120px;min-height:40px;vertical-align:middle;background:var(--soft);border:2px solid var(--lapis);border-radius:9px;padding:2px 10px;margin:2px;color:var(--mute);font-size:16px;line-height:1.2}
+.gp.f{background:var(--gold2);color:var(--ink);border-color:var(--gold)}
+.gp.act{outline:3px solid var(--red);outline-offset:1px}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.wd{min-height:44px;display:inline-flex;align-items:center;padding:6px 12px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+.wd.used{opacity:.35}
+.modal{position:fixed;inset:0;background:rgba(6,10,40,.82);display:grid;place-items:center;padding:16px;z-index:9}
+.modal[hidden]{display:none}
+.box{max-width:520px;width:100%;max-height:92vh;overflow:auto;background:var(--deep);border:2px solid var(--gold);border-radius:20px;padding:26px;text-align:center}
+.box h2{font-size:32px;color:var(--gold2);margin:8px 0 12px}
+.box .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.gem{width:120px;height:120px;display:block;margin:0 auto}
+.ev{background:var(--night);border-radius:12px;padding:12px 14px;color:#fff}
+.endgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.endgrid div{background:var(--deep);border:1.5px solid var(--gold);border-radius:14px;padding:12px;text-align:center}
+.endgrid b{display:block;font-size:clamp(26px,4vw,36px);color:var(--gold2);font-variant-numeric:tabular-nums}
+.endgrid span{font-size:14px;color:#c9cdf2}
+.call{background:var(--red);color:#fff;border-radius:14px;padding:14px 18px;font-size:19px;font-weight:700}
+.shake{animation:sh .45s}
+@keyframes sh{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"><p class="wrap">Das Chronoskop startet …</p></main>
+<div class="modal" id="modal" hidden><div class="box" id="mbox" role="dialog" aria-modal="true"></div></div>
+<script>
+{
+const IC={
+thesen:'M5 21V10a7 7 0 0 1 14 0v11M3 21h18M9 9.5h6v6H9zM10.5 11.5h3M10.5 13.5h3',
+rolle:'M8 3h10a2 2 0 0 1 0 4H8M8 3a2 2 0 0 0 0 4v12a2 2 0 0 0 2 2h9a2 2 0 0 0 0-4h-9M18 7v10M11 10h4M11 13h4',
+flamme:'M12 3c1 4 6 5.5 6 11a6 6 0 0 1-12 0c0-3 1.5-4.5 3-6 0 2.5 1.5 3.5 3 3.5 0-3-1.5-5.5 0-8.5z',
+moschee:'M2 21h20M4 21v-5a6 6 0 0 1 12 0v5M10 10V7M19 21V9M18 9h2M19 9V6',
+feder:'M20 4C12 5 7 10 5 19M20 4c-1 6-5 10-11 12M5 19l-1 2M9 13h4',
+kaaba:'M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10M4 10.5l8 4 8-4',
+schiff:'M3 15l16-4-2 6H7zM8 13.5V7l6-1.5V12M2 20c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1',
+stern:'M12 2l2.2 6.3H21l-5.4 4 2.1 6.4L12 14.8l-5.7 3.9 2.1-6.4L3 8.3h6.8z',
+uhr:'M6 3h12M6 21h12M7 3c0 5 10 6 10 9s-10 4-10 9M17 3c0 5-10 6-10 9s10 4 10 9'
+};
+const S=[
+{id:'ablass',short:'Wittenberg',ort:'Marktplatz in Wittenberg',icon:'thesen',
+story:'Es riecht nach Pferdemist und Holzfeuer. Neben einer großen Geldkiste steht ein Mönch und ruft: „Wenn das Geld im Kasten klingt, die Seele aus dem Fegefeuer springt!“ An der Kirchenwand hängt ein riesiges Bild vom Jüngsten Gericht. Zwei Studenten streiten sich lautstark – einer hält ein Blatt mit vielen Thesen in der Hand.',
+task:'Was die Studenten sagen, stimmt nicht immer. Entscheidet bei jeder Aussage: wahr oder falsch? Die Nummern aller <b>wahren</b> Aussagen – von klein nach groß – ergeben den Code.',
+w:{type:'sort',sum:'bycat',cats:[['w','wahr'],['f','falsch']],items:[
+[1,'Martin Luther war selbst der bekannteste Ablassprediger seiner Zeit.'],
+[2,'Viele Menschen im Spätmittelalter hatten große Angst vor dem Jüngsten Gericht, vor der Hölle und dem Fegefeuer.'],
+[3,'Ablassbriefe versprachen gegen Geld, dass Strafen für Sünden (z. B. im Fegefeuer) verkürzt oder erlassen werden.'],
+[4,'Für die Kirche war der Ablasshandel ein Verlustgeschäft.'],
+[5,'Johann Tetzel zog als Ablassprediger durchs Land und warb für die Ablassbriefe.'],
+[6,'Luther veröffentlichte 95 Thesen, in denen er den Ablasshandel kritisierte.'],
+[7,'Luther lehrte: Wer genug bezahlt, kann sich Gottes Gnade verdienen.'],
+[8,'Gläubige konnten Ablassbriefe sogar für bereits verstorbene Angehörige kaufen.']]},
+hash:'1n1uscp',
+tips:['Schaut in eure Mappe zur ersten Stunde: die Tabelle „Auswirkungen des Ablasshandels für die Gläubigen und für die Kirche“ und euren Dialog der Wittenberger Studenten.','Genau drei Aussagen sind falsch. Bei einer davon wurde Luther mit Tetzel verwechselt.'],
+gem:['8','Martin Luther veröffentlicht seine 95 Thesen gegen den Ablasshandel.']},
+{id:'mohammed',short:'Karawanserei',ort:'Eine Karawanserei bei Mekka',icon:'rolle',
+story:'Kamele schnauben, Händler feilschen um Stoffe und Gewürze. Ein alter Kaufmann erzählt euch vom Leben eines Mannes aus Mekka, der zum Propheten wurde. Er hat alles auf eine Schriftrolle geschrieben – doch ein Sandsturm hat sie zerrissen. Sechs Fetzen liegen durcheinander im Sand.',
+task:'Bringt die Fetzen in die richtige zeitliche Reihenfolge: Tippt sie nacheinander an, vom frühesten bis zum spätesten Ereignis. Die Zahlen auf den Fetzen ergeben in dieser Reihenfolge den Code.',
+w:{type:'order',items:[
+['7','Er zieht mit seinen Anhängern nach Medina und gründet dort die Umma, die islamische Gemeinde.'],
+['1','Er heiratet die reiche Geschäftsfrau Chadidscha. Die Ehe ist glücklich.'],
+['5','Er kehrt nach Mekka zurück und lässt die Götzenbilder aus der Kaaba entfernen.'],
+['4','Mit sechs Jahren verliert er auch seine Mutter. Er wächst bei seinem Onkel auf und lernt den Beruf des Kaufmanns.'],
+['2','Er verkündet öffentlich, dass es nur einen Gott gibt, und kämpft gegen die Vielgötterei. Viele Mekkaner lehnen ihn ab.'],
+['8','In einer Höhle am Berg Hira begegnet ihm der Engel Gabriel.']]},
+hash:'ylqeyg',
+tips:['Euer Arbeitsblatt „Das Leben und Wirken Mohammeds“ (Lebenslauf) hilft – dort stehen die Jahreszahlen.','Die Jahreszahlen der Fetzen: 576, 595, 610, 612, 622, 630. Die Reihenfolge beginnt mit der Kindheit beim Onkel und der Hochzeit mit Chadidscha.'],
+gem:['6','Mohammed und seine Anhänger wandern von Mekka nach Medina aus.']},
+{id:'kirche',short:'Jerusalem',ort:'Ein Haus in Jerusalem',icon:'flamme',
+story:'Plötzlich erfüllt ein Brausen wie von einem gewaltigen Sturm das ganze Haus. Über den Köpfen der Jünger erscheinen Zungen wie von Feuer – und jeder Mensch draußen hört ihre Predigt in seiner eigenen Sprache. Neben euch steht ein Zeitreisender aus unserer Zeit und murmelt: „Hier fängt also die Kirche an … Aber was ist Kirche eigentlich?“ Dabei fallen ihm neun Zettel aus der Tasche.',
+task:'Wie wird „Kirche“ auf den Zetteln verstanden: als <b>Gebäude</b>, als <b>Glaube/Gemeinschaft</b> oder als <b>Institution</b>? Ordnet alle neun zu. Der Code: die Anzahl der Zettel pro Gruppe – zuerst Gebäude, dann Glaube/Gemeinschaft, dann Institution.',
+w:{type:'sort',sum:'bycat',cats:[['g','Gebäude'],['c','Glaube/Gemeinschaft'],['i','Institution']],items:[
+[1,'„Unsere Kirche hat einen hohen Turm, eine Orgel und bunte Fenster.“'],
+[2,'„Kirche ist da, wo Menschen zusammen beten, singen und an Jesus Christus glauben.“'],
+[3,'„Die Kirche betreibt Kindergärten, Krankenhäuser und Beratungsstellen.“'],
+[4,'„Am Sonntag schließt der Küster die Kirchentür schon um 9 Uhr auf.“'],
+[5,'„Viele Glieder – ein Leib: Alle Christinnen und Christen gehören zusammen.“'],
+[6,'„Meine Tante ist aus der Kirche ausgetreten, weil sie keine Kirchensteuer mehr zahlen wollte.“'],
+[7,'„Für mich ist Kirche wie eine Familie, in der ich immer willkommen bin.“'],
+[8,'„Die Kirche hat eine Leitung und eigene Gesetze, und sie bezahlt ihre Pfarrerinnen und Pfarrer.“'],
+[9,'„Wo zwei oder drei in meinem Namen versammelt sind, da bin ich mitten unter ihnen.“']]},
+hash:'eclf0',
+tips:['Erinnert euch an die Stunde „Kirche allgemein“: Wir haben die „Kirche ist …“-Aussagen in drei Gruppen sortiert. Institution = Kirche als Organisation mit Leitung, Mitgliedern, Geld und Einrichtungen.','Zur Institution gehören genau drei Zettel – überall dort, wo es um Geld, Mitgliedschaft, Leitung oder kirchliche Einrichtungen geht.'],
+gem:['7','Der Heilige Geist kommt auf die Jünger: Pfingsten, der Geburtstag der Kirche.']},
+{id:'koran',short:'Moschee',ort:'Eine Moschee in Deutschland',icon:'moschee',
+story:'Ihr steht vor einer Moschee mitten in einer deutschen Stadt. Gleich beginnt das Gebet. Ein Mädchen namens Elif hält euch einen Koran hin: „Bevor ich euch den Zeitanker zeige, macht ihr den Islam-Check!“ Auf dem Zeitschloss steht in goldener Schrift: <i>Ich lese wie der Koran.</i>',
+task:'Beantwortet die fünf Fragen. Jede richtige Antwort hat eine Ziffer. Gebt die fünf Ziffern so ein, wie das Zeitschloss liest.',
+w:{type:'mc',qs:[
+{q:'Was macht der Muezzin?',o:[['8','Er leitet als Vorbeter das Gebet.'],['3','Er ruft die Gläubigen zum Gebet.'],['5','Er schreibt den Koran von Hand ab.']]},
+{q:'Was müsst ihr beim Betreten der Moschee beachten?',o:[['1','Man behält die Schuhe an.'],['9','Man muss vorher eine Eintrittskarte kaufen.'],['6','Man zieht die Schuhe aus.']]},
+{q:'In welcher Sprache ist der Koran geschrieben?',o:[['9','Arabisch'],['4','Hebräisch'],['7','Latein']]},
+{q:'Der Theologe Joachim Gnilka meint: Nicht Bibel und Koran sind die richtigen Vergleichspunkte zwischen Christentum und Islam, sondern …',o:[['2','Mohammed und Mose.'],['8','die Tora und die Bibel.'],['5','Jesus Christus und der Koran.']]},
+{q:'Was legt der Koran (Sure 24) Männern <b>und</b> Frauen gleichermaßen nahe?',o:[['4','die Blicke zu senken und die Scham zu bewahren'],['1','ein Kopftuch zu tragen'],['7','nur in der Moschee zu beten']]}]},
+hash:'1dnipnn',near:'193dzb',nearMsg:'Fast! Eure Antworten stimmen – aber das Schloss liest wie der Koran. In welche Richtung liest man den Koran?',
+tips:['Schaut in eure Notizen zum Islam-Check: Was ist das Besondere am Koran? Wie wird er gelesen?','Der Koran wird von rechts nach links gelesen. Gebt die Ziffern also rückwärts ein – die Ziffer von Frage 5 zuerst, die von Frage 1 zuletzt.'],
+gem:['1','Mohammed empfängt in einer Höhle am Berg Hira die erste Offenbarung.']},
+{id:'argula',short:'Schreibstube',ort:'Eine Schreibstube in Bayern',icon:'feder',
+story:'Kerzenlicht, Tintengeruch. Eine adelige Frau schreibt mit zitternder Hand einen Brief an die Professoren der Universität Ingolstadt. Ein junger Student, Arsacius Seehofer, wurde eingesperrt und mit dem Feuer bedroht – nur weil er Schriften von Luther gelesen hat. Da weht ein Windstoß durchs Fenster und verwischt einige Wörter in ihrem Brief.',
+task:'Vervollständigt den Brief: Tippt auf eine Lücke und dann auf das passende Wort. Die Zahlen der Wörter – in der Reihenfolge der Lücken – ergeben den Code. Vorsicht: Es gibt mehr Wörter als Lücken.',
+w:{type:'gap',parts:['„Ihr hohen Meister! Ihr handelt mit ',0,' gegen das ',1,' und das Evangelium. Luther und Melanchthon verdammt ihr einfach. Zeigt mir, wo das in der ',2,' steht! Man soll der Obrigkeit gehorchen – aber über das Wort Gottes haben weder ',3,' noch Kaiser noch Fürsten etwas zu gebieten.“ Daran erkennt man: Argula von Grumbach denkt ',4,'.'],
+words:[['5','katholisch'],['8','Wort Gottes'],['2','Ablass'],['3','Gewalt'],['9','evangelisch'],['4','Tradition'],['1','Bibel'],['7','Mönche'],['6','Papst']]},
+hash:'gosufo',
+tips:['Lest den Text von Argula von Grumbach in eurer Mappe nach (Arbeitsblatt „Auswirkungen der Kirchenspaltung“).','Evangelisch heißt hier: Allein das Wort Gottes in der Bibel zählt – nicht Papst, Kaiser oder Gewalt. Die erste Lücke ist „Gewalt“, die letzte „evangelisch“.'],
+gem:['2','Argula von Grumbach verteidigt in einem Brief einen Studenten, der Luthers Schriften gelesen hat.']},
+{id:'saeulen',short:'Kaaba',ort:'An der Kaaba in Mekka',icon:'kaaba',
+story:'Um euch herum gehen Tausende Menschen in weißen, ungenähten Tüchern. Alle umrunden langsam einen großen schwarzen Würfel: die Kaaba. Eine Pilgerin lächelt euch an: „Wenn ich wieder zu Hause bin, bin ich eine Hadscha! Und ihr – wisst ihr, welche fünf Pflichten das Leben eines Muslims tragen?“',
+task:'Ordnet jeder Säule des Islam die passende Beschreibung zu. Zwei Beschreibungen passen zu keiner Säule. Der Code: die Nummern der Beschreibungen in der Reihenfolge <b>Schahada – Salat – Zakat – Saum – Hadsch</b>.',
+w:{type:'sort',sum:'bycat',cats:[['s1','Schahada'],['s2','Salat'],['s3','Zakat'],['s4','Saum'],['s5','Hadsch'],['x','keine Säule']],items:[
+[1,'Wohlhabende geben einen Teil ihres Besitzes an Bedürftige ab. So wird der Reichtum „gereinigt“.'],
+[2,'Jede Woche wird am Samstag der Sabbat als Ruhetag gefeiert.'],
+[3,'„Ich bezeuge, dass es keinen Gott gibt außer Allah, und dass Mohammed sein Gesandter ist.“'],
+[4,'Im Ramadan isst und trinkt man von Sonnenaufgang bis Sonnenuntergang nichts.'],
+[5,'Durch die Taufe wird man in die Gemeinde aufgenommen.'],
+[6,'Fünfmal am Tag, nach einer Waschung und mit Blick in Richtung Mekka.'],
+[7,'Einmal im Leben nach Mekka reisen und die Kaaba siebenmal umrunden.']]},
+hash:'7fdwu9',
+tips:['Euer Arbeitsblatt „Die fünf Säulen des Islam“ (Stationenlernen) hilft: Dort stehen die arabischen Namen und ihre Bedeutung.','Schahada = Glaubensbekenntnis, Salat = Gebet, Zakat = Almosengabe, Saum = Fasten, Hadsch = Pilgerfahrt. Sabbat und Taufe gehören zu anderen Religionen.'],
+gem:['9','Mohammed kehrt nach Mekka zurück und lässt die Götzenbilder aus der Kaaba entfernen.']},
+{id:'modern',short:'Inselkirche',ort:'Die Inselkirche auf Langeoog',icon:'schiff',
+story:'Möwen kreischen, es riecht nach Nordsee. Über dem Altar der kleinen Inselkirche hängt ein Bild, über das viele streiten: ein großes Schiff in Schieflage, Menschen mit Koffern, ein gedeckter Tisch mit leeren Stühlen. Im Gemeindesaal wird gleich eine Talkshow aufgezeichnet: „Braucht die Kirche neue Formen – zum Beispiel die Volxbibel im Religionsunterricht oder Gottesdienste am Strand?“ Leider hat die Moderatorin ihre Karteikarten fallen lassen.',
+task:'Sortiert die Karteikarten: Welche Argumente sprechen <b>für</b> neue Formen (Pro), welche <b>dagegen</b> (Contra)? Der Code: die Nummern aller Pro-Karten, von klein nach groß.',
+w:{type:'sort',sum:'bycat',cats:[['p','Pro'],['c','Contra']],items:[
+[1,'Jugendsprache ändert sich schnell – in ein paar Jahren klingt die Volxbibel peinlich.'],
+[2,'Jugendliche verstehen die Bibel besser, wenn sie in ihrer eigenen Sprache geschrieben ist.'],
+[3,'Schon Luther übersetzte die Bibel so, dass das einfache Volk sie verstehen konnte.'],
+[4,'Bei einer sehr freien Übertragung kann der ursprüngliche Sinn eines Bibeltextes verloren gehen.'],
+[5,'Viele Menschen lieben gerade das Vertraute: Orgel, feste Liturgie, ein Gottesdienst „ohne Schnickschnack“.'],
+[6,'Ein Gottesdienst am Strand oder mit Band erreicht Menschen, die sonst nie in die Kirche kommen.'],
+[7,'Wenn alles modern sein muss, wird der Gottesdienst schnell zur Party – und das Heilige geht verloren.'],
+[8,'Kirche muss sich immer wieder erneuern – die Reformation geht weiter (fortdauernde Reformation).']]},
+hash:'1q2md9p',
+tips:['Denkt an die Talkshow zur Volxbibel und an die Stunde „Braucht der Gottesdienst neue Formen?“. Pro bedeutet: Das Argument spricht dafür, Neues auszuprobieren.','Genau vier Karten sind Pro. Die Karte über Luthers Bibelübersetzung gehört dazu.'],
+gem:['5','Die Volxbibel erscheint – die Bibel in heutiger Jugendsprache.']},
+{id:'isa',short:'Betlehem',ort:'Auf einem Feld bei Betlehem',icon:'stern',
+story:'Es ist eine kalte, klare Nacht. Über euch leuchtet ein heller Stern, ganz in der Nähe blöken Schafe. In einem Stall ist gerade ein Kind zur Welt gekommen. Am Lagerfeuer sitzen drei Jugendliche aus unserer Zeit, die genauso gestrandet sind wie ihr: David ist Jude, Lena ist Christin, Emir ist Muslim. Sie diskutieren freundlich, wer dieses Kind eigentlich ist.',
+task:'Wer sagt was? Ordnet jede Aussage David (1), Lena (2) oder Emir (3) zu. Der Code: die Ziffern in der Reihenfolge der Aussagen A bis F.',
+w:{type:'sort',sum:'byitem',cats:[['1','David (jüdisch)'],['2','Lena (christlich)'],['3','Emir (muslimisch)']],items:[
+['A','„In unserer heiligen Schrift heißt er Isa, Sohn der Maryam – und er ist sogar der Messias.“'],
+['B','„Für mich ist er Gottes Sohn. In ihm ist Gott selbst Mensch geworden.“'],
+['C','„Er war ein Jude, so wie ich. Aber den Messias erwarten wir noch.“'],
+['D','„Er ist ein großer Prophet und Gesandter Gottes – aber nicht Gottes Sohn. Es gibt keinen Gott außer Allah.“'],
+['E','„Unsere heilige Schrift ist die Tora. Jesus kommt darin gar nicht vor.“'],
+['F','„Er ist am Kreuz gestorben und an Ostern von den Toten auferstanden.“']]},
+hash:'1xsjglg',
+tips:['Schaut in eure Notizen zur Stunde „Bedeutung Jesu in den monotheistischen Religionen“ (Isas Eigenschaften und Rolle).','Emir sagt zwei Sätze: den mit „Isa“ und den mit „nicht Gottes Sohn“. Die Tora ist die heilige Schrift des Judentums.'],
+gem:['4','Jesus wird in Betlehem geboren.']}
+];
+const FIN={id:'final',hash:'1mjenm1',
+tips:['Sortiert zuerst grob in vier Zeitabschnitte: Anfänge des Christentums → Leben Mohammeds → Reformationszeit → Gegenwart.','Die Jahre: Geburt Jesu (um das Jahr 0) · Pfingsten (um 30 n. Chr.) · Berg Hira (610) · Auswanderung nach Medina (622) · Rückkehr nach Mekka (630) · 95 Thesen (1517) · Argulas Brief (1523) · Volxbibel (ab 2005).']};
+const BON={id:'bonus',short:'Bonus',ort:'Zurück im Religionsraum',icon:'uhr',
+story:'Auf dem Lehrerpult liegt ein Gemeindebrief mit einem Zettel von Prof. Zeitlos: „Gut gemacht! Hier noch eine Extra-Aufgabe für echte Zeitreise-Profis: Welcher Gottesdienst passt zu wem?“',
+task:'Ordnet jeder Person das passende Angebot aus dem Gemeindebrief zu. Ein Angebot bleibt übrig. Der Code: die Ziffern der Angebote in der Reihenfolge der Personen A bis E.',
+w:{type:'sort',sum:'byitem',cats:[['4','Strandgottesdienst „Kirche am Urlaubsort“'],['7','Jugendgottesdienst mit Live-Band'],['2','Weltgebetstag'],['9','Taizé-Andacht mit ruhigen Gesängen'],['5','Sonntagsgottesdienst mit Orgel und Predigt'],['1','Gottesdienst auf einem Ausflugsschiff']],items:[
+['A','13 Jahre: „Ich gehe eigentlich nie. Aber in den Sommerferien an der Nordsee gab es einen Abendgottesdienst direkt am Strand – der hat mir gefallen.“'],
+['B','15 Jahre: „Ich spiele Schlagzeug in der Band der evangelischen Jugend und bin deshalb bei allen Jugendgottesdiensten dabei.“'],
+['C','63 Jahre: „Im März mache ich immer mit, wenn Frauen auf der ganzen Welt am selben Tag zusammen beten.“'],
+['D','34 Jahre: „Ich mag musikalische Gottesdienste. Einmal war ich bei einem mit Kerzen und meditativen Gesängen aus einer Gemeinschaft in Frankreich – echt schön.“'],
+['E','53 Jahre: „Für mich gehört der Gottesdienst zum Sonntag dazu. Am liebsten ohne Schnickschnack.“']]},
+hash:'141aga1',
+tips:['Erinnert euch an die Aussagen zu Gottesdienstbesuchen aus der Stunde „Braucht der Gottesdienst neue Formen?“.','Der Weltgebetstag ist im März. Taizé ist eine Gemeinschaft in Frankreich, bekannt für ruhige, meditative Gesänge.']};
+
+const KEY='zeitreise-panne-v1';
+const app=document.getElementById('app'),modal=document.getElementById('modal'),mbox=document.getElementById('mbox');
+let state;
+const fresh=()=>({v:1,names:['',''],dur:50,start:0,end:0,view:'intro',st:{},order:[],tips:0,wrong:0,bonus:false});
+const ss=id=>state.st[id]||(state.st[id]={w:null,ok:false,tips:0,wrong:0,lock:0,typed:'',msg:''});
+const def=id=>id==='final'?FIN:id==='bonus'?BON:S.find(s=>s.id===id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const h=t=>{let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(36)};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+const load=()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||'null');return d&&d.v===1?d:null}catch(e){return null}};
+const solvedN=()=>S.filter(s=>ss(s.id).ok).length;
+const rem=()=>state.dur*60000-((state.end||Date.now())-(state.start||Date.now()));
+const fmt=ms=>{const t=Math.floor(Math.abs(ms)/1000);return (ms<0?'+':'')+String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
+const ico=(k,cls)=>`<svg class="${cls||''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[k]}"/></svg>`;
+
+const hex=r=>[0,1,2,3,4,5].map(i=>{const a=(i*60-90)*Math.PI/180;return (r*Math.cos(a)).toFixed(1)+','+(r*Math.sin(a)).toFixed(1)}).join(' ');
+let TICKS='';
+for(let i=0;i<72;i++){const a=i*5*Math.PI/180,r1=i%9?178:168,r2=188;TICKS+=`<line x1="${(200+r1*Math.cos(a)).toFixed(1)}" y1="${(200+r1*Math.sin(a)).toFixed(1)}" x2="${(200+r2*Math.cos(a)).toFixed(1)}" y2="${(200+r2*Math.sin(a)).toFixed(1)}"/>`}
+const ang=()=>state.start?Math.min(360,Math.max(0,(1-rem()/(state.dur*60000))*360)):0;
+const dial=()=>{
+const gems=S.map((s,i)=>{const a=(-90+i*45)*Math.PI/180,x=200+140*Math.cos(a),y=200+140*Math.sin(a),ok=ss(s.id).ok;
+return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><polygon points="${hex(28)}" fill="${ok?'#ffe08a':'#22339a'}" stroke="#e9b949" stroke-width="3"/>${ok?`<text y="10" text-anchor="middle" font-family="Atkinson Hyperlegible,sans-serif" font-size="28" font-weight="700" fill="#16193a">${s.gem[0]}</text>`:`<g transform="translate(-12 -12)" fill="none" stroke="#e9b949" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[s.icon]}"/></g>`}</g>`}).join('');
+const r=rem(),over=state.start&&r<0;
+return `<svg viewBox="0 0 400 400" role="img" aria-label="Chronoskop mit ${solvedN()} von 8 Zeitkristallen">
+<defs><linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#b9832a"/></linearGradient>
+<radialGradient id="core" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#3347c4"/><stop offset="1" stop-color="#0b1142"/></radialGradient></defs>
+<ellipse cx="206" cy="212" rx="196" ry="194" fill="#0b1142" opacity=".55"/>
+<circle cx="200" cy="200" r="196" fill="url(#brass)"/>
+<circle cx="200" cy="200" r="190" fill="#111a5c"/>
+<g class="spin" stroke="#e9b949" stroke-width="2">${TICKS}</g>
+<circle cx="200" cy="200" r="104" fill="url(#core)" stroke="#e9b949" stroke-width="3"/>
+<circle cx="200" cy="200" r="88" fill="none" stroke="#e9b949" stroke-opacity=".35" stroke-dasharray="2 6"/>
+${gems}
+<g id="hand" transform="rotate(${ang().toFixed(1)} 200 200)"><polygon points="196,200 200,116 204,200" fill="#ff5a3c"/><circle cx="200" cy="116" r="5" fill="#ff5a3c"/></g>
+<circle cx="200" cy="200" r="9" fill="url(#brass)"/>
+<text x="200" y="166" text-anchor="middle" font-family="Marcellus,serif" font-size="15" fill="#ffe08a">${state.end?'Heimkehr':'Zeitfenster'}</text>
+<text class="clock dtime" x="200" y="252" text-anchor="middle" font-family="Atkinson Hyperlegible,sans-serif" font-size="34" font-weight="700" fill="${over?'#ff5a3c':'#ffffff'}" paint-order="stroke" stroke="#0b1142" stroke-width="5">${fmt(rem())}</text>
+<text x="200" y="274" text-anchor="middle" font-family="Atkinson Hyperlegible,sans-serif" font-size="14" fill="#c9cdf2">${solvedN()} von 8 Kristallen</text>
+</svg>`};
+
+const bar=back=>{const r=rem();return `<header class="bar">${back?`<button class="btn ghost" data-a="go" data-x="hub">← Chronoskop</button>`:''}<h1>Zeitreise-Panne</h1>${state.names.filter(Boolean).length?`<span class="who">Team: ${state.names.filter(Boolean).map(esc).join(' &amp; ')}</span>`:''}<span class="pill ${state.start&&r<0?'over':''}">${r<0?'Überzeit':'Zeitfenster'} <b class="clock">${fmt(r)}</b></span></header>`};
+
+const tipsHtml=(d,s)=>{let t='';d.tips.forEach((x,i)=>{if(s.tips>i)t+=`<div class="tip"><b>Tipp ${i+1}:</b> ${x}</div>`});
+if(s.tips<d.tips.length)t+=`<button class="btn ghost" data-a="tip">Tipp ${s.tips+1} anzeigen</button>`;return `<div class="tips">${t}</div>`};
+const lockPanel=d=>{const s=ss(d.id),cool=s.lock>Date.now();
+if(s.ok&&d.gem)return `<aside class="lock done"><h3>Zeitkristall gesichert</h3>${gemSvg(d.gem[0])}<p class="ev">${d.gem[1]}</p><button class="btn" data-a="go" data-x="hub">Zurück zum Chronoskop</button></aside>`;
+if(s.ok)return `<aside class="lock done"><h3>Bonus geschafft!</h3><p>Stark – ihr seid echte Zeitreise-Profis.</p><button class="btn" data-a="go" data-x="end">Zurück</button></aside>`;
+return `<aside class="lock" id="lock"><h3>Zeitschloss</h3><label for="code">Code eingeben</label><input id="code" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="${esc(s.typed)}" ${cool?'disabled':''}><button class="btn red" id="check" data-a="check" data-x="${d.id}" ${cool?'disabled':''}>Prüfen</button><p class="msg" id="msg" aria-live="polite">${s.msg||''}</p><p class="cool" id="cool"></p>${tipsHtml(d,s)}</aside>`};
+const gemSvg=dig=>`<svg class="gem" viewBox="-60 -60 120 120" aria-hidden="true"><polygon points="${hex(56)}" fill="#ffe08a" stroke="#e9b949" stroke-width="4"/><polygon points="${hex(40)}" fill="none" stroke="#b9832a" stroke-width="2"/><text y="18" text-anchor="middle" font-family="Atkinson Hyperlegible,sans-serif" font-size="52" font-weight="700" fill="#16193a">${dig}</text></svg>`;
+
+const wSort=d=>{const s=ss(d.id),W=d.w;s.w=s.w||{};
+const items=W.items.map((it,i)=>`<div class="it"><p><span class="n">${it[0]}</span>${it[1]}</p><div class="seg">${W.cats.map(c=>`<button data-a="sort" data-x="${i}|${c[0]}" class="${s.w[i]===c[0]?'on':''}" aria-pressed="${s.w[i]===c[0]}">${c[1]}</button>`).join('')}</div></div>`).join('');
+const sum=W.sum==='bycat'?W.cats.map(c=>{const ns=W.items.filter((it,i)=>s.w[i]===c[0]).map(it=>it[0]).sort((a,b)=>a-b);return `<div><b>${c[1]}</b> (${ns.length}): ${ns.join(', ')||'–'}</div>`}).join('')
+:`<div><b>Eure Ziffernfolge:</b> ${W.items.map((it,i)=>s.w[i]||'_').join(' ')}</div>`;
+return `<div>${items}</div><div class="sum">${sum}</div>`};
+const wOrder=(d,items)=>{const s=ss(d.id);s.w=Array.isArray(s.w)?s.w.filter(i=>i<items.length):[];
+const pool=items.map((it,i)=>`<button class="frag ${s.w.includes(i)?'used':''}" data-a="ord" data-x="${i}" ${s.w.includes(i)?'aria-disabled="true"':''}><span class="n">${it[0]}</span><span>${it[1]}</span></button>`).join('');
+const seq=s.w.length?s.w.map((i,k)=>`<button class="frag set" data-a="ord" data-x="${i}" aria-label="Zurücklegen"><span class="pos">${k+1}.</span><span class="n">${items[i][0]}</span><span>${items[i][1]}</span></button>`).join(''):'<div class="empty">Tippt links die Karten in der richtigen Reihenfolge an. Antippen hier legt sie zurück.</div>';
+return `<div class="ord"><div><h4>Durcheinander</h4><div class="list">${pool}</div></div><div><h4>Eure Reihenfolge</h4><div class="list">${seq}</div></div></div><div class="sum"><div><b>Zahlenfolge:</b> ${s.w.map(i=>items[i][0]).join(' ')||'–'}</div></div>`};
+const wMc=d=>{const s=ss(d.id);s.w=s.w||{};
+return d.w.qs.map((q,qi)=>`<div class="it"><p class="q">Frage ${qi+1}: ${q.q}</p><div class="seg col">${q.o.map(o=>`<button data-a="mc" data-x="${qi}|${o[0]}" class="${s.w[qi]===o[0]?'on':''}" aria-pressed="${s.w[qi]===o[0]}"><span class="n">${o[0]}</span>${o[1]}</button>`).join('')}</div></div>`).join('')};
+const wGap=d=>{const s=ss(d.id),W=d.w;s.w=s.w&&s.w.g?s.w:{g:[],a:0};const g=s.w.g;
+const txt=W.parts.map(p=>typeof p==='number'?`<button class="gp ${g[p]!=null?'f':''} ${s.w.a===p?'act':''}" data-a="gap" data-x="${p}">${g[p]!=null?`<span class="n">${W.words[g[p]][0]}</span>${W.words[g[p]][1]}`:`Lücke ${p+1}`}</button>`:p).join('');
+const words=W.words.map((w,i)=>`<button class="wd ${g.includes(i)?'used':''}" data-a="word" data-x="${i}"><span class="n">${w[0]}</span>${w[1]}</button>`).join('');
+const n=W.parts.filter(p=>typeof p==='number').length;
+return `<p class="txt">${txt}</p><div class="words">${words}</div><div class="sum"><div><b>Zahlen in den Lücken:</b> ${Array.from({length:n},(x,i)=>g[i]!=null?W.words[g[i]][0]:'_').join(' ')}</div></div>`};
+const widget=d=>{const t=d.w.type;return t==='sort'?wSort(d):t==='order'?wOrder(d,d.w.items):t==='mc'?wMc(d):wGap(d)};
+
+const vIntro=()=>`<section><div class="wrap hero"><div class="dial">${dial()}</div><div>
+<h1 class="t1">Zeitreise-Panne</h1><p class="sub">Escape Room zur Wiederholung: Kirche und Ökumene · Religionen begegnen (Islam)</p>
+<p>Im Abstellraum der Fachschaft Religion steht seit Jahren ein verstaubter Messingkasten: das <b>Chronoskop</b> von Prof. Dr. Theo Zeitlos. Heute hat jemand den roten Hebel umgelegt – und ihr seid irgendwo in der Geschichte der Religionen gestrandet. Das Chronoskop hat acht Zeitkristalle verloren. Holt sie euch in acht Zeitsprüngen zurück und setzt sie in der richtigen Zeitreihenfolge ein. Nur dann bringt euch das Chronoskop zurück in den Religionsraum.</p>
+<form class="form" id="startform"><label for="n1">Name 1<input id="n1" autocomplete="off" maxlength="30" value="${esc(state.names[0])}"></label><label for="n2">Name 2<input id="n2" autocomplete="off" maxlength="30" value="${esc(state.names[1])}"></label>
+<label for="dur">Zeitfenster<select id="dur">${[40,45,50,55,60].map(m=>`<option value="${m}" ${m===state.dur?'selected':''}>${m} Minuten</option>`).join('')}</select></label><span></span>
+<button class="btn red" type="submit">Chronoskop starten</button></form></div></div></section>
+<section class="rules"><div class="wrap"><h2>So funktioniert’s</h2><ol>
+<li>Ihr arbeitet zu zweit an einem iPad. Eure Mappe und eure Unterlagen dürft ihr benutzen.</li>
+<li>Es gibt acht Zeitsprünge. Ihr dürft sie in beliebiger Reihenfolge lösen.</li>
+<li>Jeder geknackte Code bringt einen Zeitkristall mit einer Ziffer und einem Ereignis aus der Geschichte.</li>
+<li>Zum Schluss setzt ihr alle Ziffern in der Reihenfolge der Ereignisse ein: vom ältesten zum jüngsten.</li>
+<li>Bei jedem Zeitsprung gibt es zwei Tipps. Jeder Tipp wird gezählt.</li>
+<li>Nach drei falschen Codes muss das Chronoskop 30 Sekunden abkühlen. Also: erst denken, dann tippen!</li>
+<li>Wenn ihr zurück seid, meldet ihr euch bei eurer Lehrkraft.</li></ol></div></section>`;
+
+const vHub=()=>{const n=solvedN();
+const tks=S.map((s,i)=>{const o=ss(s.id).ok;return `<button class="tk ${o?'ok':''}" data-a="go" data-x="${s.id}">${ico(s.icon)}<span><b>Zeitsprung ${i+1}: ${s.short}</b><small>${o?'Kristall '+s.gem[0]+' gesichert':'offen'}</small></span></button>`}).join('');
+return `${bar(false)}<section><div class="wrap hero"><div class="dial">${dial()}</div><div>
+<h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:8px">Wohin springt ihr?</h2><p class="sub" style="margin-top:0">Wählt einen Zeitsprung. Die Reihenfolge bestimmt ihr selbst.</p>
+<div class="tickets">${tks}<button class="tk home" data-a="go" data-x="final" ${n<8?'disabled':''}>${ico('uhr')}<span><b>Heimkehr</b><small>${n<8?'Noch '+(8-n)+' Kristall'+(8-n===1?'':'e')+' fehlen':'Alle Kristalle da – ab nach Hause!'}</small></span></button></div>
+<div class="stats"><span>Kristalle <b>${n}/8</b></span><span>Tipps <b>${state.tips}</b></span><span>Fehlversuche <b>${state.wrong}</b></span><button class="btn ghost" data-a="reset">Neu starten</button></div>
+</div></div></section>`};
+
+const vStation=d=>{const i=S.indexOf(d);
+return `${bar(true)}<section class="scene"><div class="wrap scn">${ico(d.icon,'big')}<div><p class="kick">${i>=0?'Zeitsprung '+(i+1)+' · Jahr: ▒▒▒▒':'Bonusrätsel'}</p><h2>${d.ort}</h2><p class="story">${d.story}</p></div></div></section>
+<div class="wrap work"><div class="card"><h3>Eure Aufgabe</h3><p>${d.task}</p>${widget(d)}</div>${lockPanel(d)}</div>`};
+
+const vFinal=()=>{if(solvedN()<8)return vHub();
+const items=state.order.map(id=>def(id).gem);
+return `${bar(true)}<section class="scene"><div class="wrap scn">${ico('uhr','big')}<div><p class="kick">Letzte Station</p><h2>Heimkehr</h2><p class="story">Alle acht Kristalle leuchten. Das Chronoskop brummt: „Heimkehr-Code erforderlich. Kristalle in zeitlicher Reihenfolge einsetzen – vom ältesten zum jüngsten Ereignis.“ Achtung: Die Kristalle liegen in der Reihenfolge, in der ihr sie gefunden habt.</p></div></div></section>
+<div class="wrap work"><div class="card"><h3>Eure Aufgabe</h3><p>Bringt die acht Ereignisse in die richtige zeitliche Reihenfolge. Die acht Ziffern in dieser Reihenfolge sind der <b>Heimkehr-Code</b>.</p>${wOrder(FIN,items)}</div>${lockPanel(FIN)}</div>`};
+
+const vEnd=()=>{const used=state.end-state.start;
+return `${bar(false)}<section><div class="wrap hero"><div class="dial">${dial()}</div><div>
+<h2 class="t1">Willkommen zurück!</h2><p class="sub">Das Chronoskop hat euch sicher in den Religionsraum zurückgebracht.</p>
+<p style="font-size:19px">Team: <b>${state.names.filter(Boolean).map(esc).join(' &amp; ')||'ohne Namen'}</b></p>
+<div class="endgrid"><div><b>${fmt(used)}</b><span>Zeit gebraucht</span></div><div><b>${state.tips}</b><span>Tipps</span></div><div><b>${state.wrong}</b><span>Fehlversuche</span></div></div>
+<p class="call">Meldet euch jetzt bei eurer Lehrkraft und zeigt diesen Bildschirm.</p>
+<p>Heimkehr-Code: <b style="font-size:22px;letter-spacing:.12em;color:var(--gold2)">4716 9825</b></p>
+<div class="row" style="display:flex;gap:10px;flex-wrap:wrap">${state.bonus?'<span class="pill">Bonusrätsel gelöst <b>✓</b></span>':'<button class="btn" data-a="go" data-x="bonus">Bonusrätsel für Schnelle</button>'}<button class="btn ghost" data-a="reset">Neu starten</button></div>
+</div></div></section>`};
+
+const render=()=>{const v=state.view;let html;
+if(v==='intro'||!state.start)html=vIntro();
+else if(v==='hub')html=vHub();
+else if(v==='final')html=state.end?vEnd():vFinal();
+else if(v==='end')html=state.end?vEnd():vHub();
+else if(v==='bonus')html=state.end?vStation(BON):vHub();
+else{const d=def(v);html=d?vStation(d):vHub()}
+app.innerHTML=html;tick()};
+
+const openModal=html=>{mbox.innerHTML=html;modal.hidden=false;const b=mbox.querySelector('button');if(b)b.focus()};
+const closeModal=()=>{modal.hidden=true;mbox.innerHTML=''};
+
+const check=id=>{const d=def(id),s=ss(id),inp=document.getElementById('code');if(!inp||s.lock>Date.now())return;
+const v=(inp.value||'').replace(/\D/g,'');s.typed=v;
+if(!v){s.msg='Gebt zuerst einen Code ein.';render();return}
+if(h('zr26:'+id+':'+v)===d.hash){s.ok=true;s.msg='';
+if(id==='final'){state.end=Date.now();state.view='end';save();render();window.scrollTo(0,0);return}
+if(id==='bonus'){state.bonus=true;save();render();openModal(`<h2>Bonus geschafft!</h2><p>Ihr kennt euch auch mit Gottesdienstformen bestens aus.</p><div class="row"><button class="btn" data-a="close">Super</button></div>`);return}
+if(!state.order.includes(id))state.order.push(id);save();render();
+const all=solvedN()===8;
+openModal(`${gemSvg(d.gem[0])}<h2>Zeitanker stabilisiert!</h2><p>Euer Zeitkristall zeigt die Ziffer <b>${d.gem[0]}</b> und dieses Ereignis:</p><p class="ev">${d.gem[1]}</p><p>${all?'Alle acht Kristalle sind da! Die Heimkehr ist freigeschaltet.':'Merkt euch das Ereignis – am Ende bringt ihr alle Kristalle in die richtige Zeitreihenfolge.'}</p><div class="row"><button class="btn" data-a="go" data-x="${all?'final':'hub'}">${all?'Zur Heimkehr':'Zurück zum Chronoskop'}</button></div>`);
+return}
+s.wrong++;state.wrong++;
+s.msg=d.near&&h('zr26:'+id+':'+v)===d.near?d.nearMsg:'Falscher Code – der Zeitanker flackert. Prüft eure Lösung noch einmal.';
+if(s.wrong%3===0)s.lock=Date.now()+30000;
+save();render();const lk=document.getElementById('lock');if(lk){lk.classList.add('shake');setTimeout(()=>lk.classList.remove('shake'),500)}};
+
+const go=x=>{closeModal();state.view=x;save();render();window.scrollTo(0,0)};
+
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,x=b.dataset.x||'';
+const id=state.view,s=state.st[id]||null;
+if(a==='go')return go(x);
+if(a==='check')return check(x);
+if(a==='reset')return openModal(`<h2>Wirklich neu starten?</h2><p>Alle Kristalle, Tipps und die Zeit werden gelöscht.</p><div class="row"><button class="btn" data-a="close">Abbrechen</button><button class="btn red" data-a="reset-yes">Ja, neu starten</button></div>`);
+if(a==='tip'){const d=def(id),t=ss(id);if(t.tips<d.tips.length){t.tips++;state.tips++}save();render();return}
+if(!s)return;
+if(a==='sort'){const [i,c]=x.split('|');s.w=s.w||{};s.w[i]=s.w[i]===c?undefined:c}
+else if(a==='mc'){const [q,o]=x.split('|');s.w=s.w||{};s.w[q]=s.w[q]===o?undefined:o}
+else if(a==='ord'){const i=+x;s.w=Array.isArray(s.w)?s.w:[];const k=s.w.indexOf(i);if(k>=0)s.w.splice(k,1);else s.w.push(i)}
+else if(a==='gap'){const p=+x;if(s.w.a===p&&s.w.g[p]!=null)s.w.g[p]=null;s.w.a=p}
+else if(a==='word'){const i=+x,W=def(id).w,n=W.parts.filter(p=>typeof p==='number').length;const k=s.w.g.indexOf(i);if(k>=0)s.w.g[k]=null;
+if(s.w.a==null)s.w.a=0;s.w.g[s.w.a]=i;let nx=null;for(let j=1;j<=n;j++){const c=(s.w.a+j)%n;if(s.w.g[c]==null){nx=c;break}}s.w.a=nx==null?s.w.a:nx}
+else return;
+const y=window.scrollY;save();render();window.scrollTo(0,y)});
+
+app.addEventListener('input',e=>{if(e.target.id==='code'){ss(state.view).typed=e.target.value}});
+app.addEventListener('keydown',e=>{if(e.target.id==='code'&&e.key==='Enter'){e.preventDefault();check(state.view)}});
+app.addEventListener('submit',e=>{e.preventDefault();if(e.target.id!=='startform')return;
+state.names=[document.getElementById('n1').value.trim(),document.getElementById('n2').value.trim()];
+state.dur=+document.getElementById('dur').value||50;if(!state.start)state.start=Date.now();state.view='hub';save();render();window.scrollTo(0,0)});
+mbox.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+if(a==='close')closeModal();
+else if(a==='go')go(b.dataset.x);
+else if(a==='reset-yes'){state=fresh();try{localStorage.removeItem(KEY)}catch(err){}closeModal();render();window.scrollTo(0,0)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeModal()});
+
+function tick(){if(!state)return;const r=rem(),over=state.start&&r<0;
+document.querySelectorAll('.clock').forEach(el=>{el.textContent=fmt(r);if(el.classList.contains('dtime'))el.setAttribute('fill',over?'#ff5a3c':'#ffffff')});
+document.querySelectorAll('.pill').forEach(el=>{if(el.querySelector('.clock')){el.classList.toggle('over',!!over);el.firstChild.textContent=(over?'Überzeit':'Zeitfenster')+' '}});
+const hd=document.getElementById('hand');if(hd)hd.setAttribute('transform',`rotate(${ang().toFixed(1)} 200 200)`);
+const s=state.st[state.view],cool=document.getElementById('cool');
+if(s&&cool){const left=Math.ceil((s.lock-Date.now())/1000),inp=document.getElementById('code'),btn=document.getElementById('check');
+if(left>0){cool.textContent=`Das Chronoskop kühlt ab … noch ${left} s`;if(inp)inp.disabled=true;if(btn)btn.disabled=true}
+else if(cool.textContent){cool.textContent='';s.lock=0;if(inp)inp.disabled=false;if(btn)btn.disabled=false;save()}}}
+
+const boot=d=>{state=d&&d.v===1?d:(load()||fresh());render();setInterval(tick,1000)};
+window.claude?.hot?.snapshot?.(()=>state);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
